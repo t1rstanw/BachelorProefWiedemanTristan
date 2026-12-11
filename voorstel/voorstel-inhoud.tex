@@ -15,70 +15,136 @@
 \section{Inleiding}%
 \label{sec:inleiding}
 
-Waarover zal je bachelorproef gaan? Introduceer het thema en zorg dat volgende zaken zeker duidelijk aanwezig zijn:
+Voor mensen die blind of slechtziend zijn, bepaalt de toegankelijkheid van een website of ze die zelfstandig kunnen gebruiken. De internationale standaard hiervoor is de Web Content Accessibility Guidelines (WCAG) 2.2. Ontwikkelaars controleren hun websites vaak met automatische tools zoals axe-core en WAVE, maar die dekken slechts een beperkt deel van de WCAG-criteria \autocite{Fischer2025,Vigo2013}. Zo kan een tool nagaan of een afbeelding een alternatieve tekst heeft, maar niet of die tekst zinvol is. Zulke controles gebeuren vandaag manueel door experts, wat tijdrovend en duur is.
 
-\begin{itemize}
-  \item kaderen thema
-  \item de doelgroep
-  \item de probleemstelling en (centrale) onderzoeksvraag
-  \item de onderzoeksdoelstelling
-\end{itemize}
+Large Language Models (LLM's) kunnen een deel van dat werk mogelijk overnemen. López-Gil en Pereira (\autocite{López-Gil2025}) tonen aan dat een LLM problemen vindt die klassieke tools missen. Van de Hoef et al. (\autocite{van_de_Hoef2026}) stellen echter vast dat hun prototype gevonden fouten vaak aan het verkeerde criterium koppelt en weinig betrouwbare verbeteringen voorstelt. Hoe bruikbaar deze aanpak is voor een ontwikkelteam met een live website, blijft onduidelijk.
 
-Denk er aan: een typische bachelorproef is \textit{toegepast onderzoek}, wat betekent dat je start vanuit een concrete probleemsituatie in bedrijfscontext, een \textbf{casus}. Het is belangrijk om je onderwerp goed af te bakenen: je gaat voor die \textit{ene specifieke probleemsituatie} op zoek naar een goede oplossing, op basis van de huidige kennis in het vakgebied.
+\hlyellow{Dit onderzoek vertrekt van een casus bij On Wheels, een vzw die via een app en website informatie verzamelt over de toegankelijkheid van openbare plaatsen. Het platform richt zich voornamelijk op rolstoelgebruikers, waardoor de vraag rijst of het ook bruikbaar is voor mensen met een visuele beperking. Zij willen dit laten testen, maar dit kan al snel duur worden om keer op keer door een professioneel te laten gebeuren. Hierdoor kan automatisch testen met behulp van LLM een mooi alternatief bieden. Het ontwikkelteam weet niet welke toegankelijkheidscontroles het betrouwbaar aan AI kan overlaten en welke nog een menselijke beoordeling vereisen. Verder willen ze ook dat hun code niet met onnodige AI-code vervuild wordt.}
+De centrale onderzoeksvraag luidt daarom:
 
-De doelgroep moet ook concreet en duidelijk zijn, dus geen algemene of vaag gedefinieerde groepen zoals \emph{bedrijven}, \emph{developers}, \emph{Vlamingen}, enz. Je richt je in elk geval op it-professionals, een bachelorproef is geen populariserende tekst. Eén specifiek bedrijf (die te maken hebben met een concrete probleemsituatie) is dus beter dan \emph{bedrijven} in het algemeen.
+\hlgreen{In welke mate kunnen Large Language Models WCAG-succescriteria die momenteel manuele evaluatie vereisen betrouwbaar beoordelen en remediëren voor gebruikers met een visuele beperking, in vergelijking met automatische testtools en een manuele expertaudit?}
 
-Formuleer duidelijk de onderzoeksvraag! De begeleiders lezen nog steeds te veel voorstellen waarin we geen onderzoeksvraag terugvinden.
+\hlblue{In het probleemdomein wordt onderzocht welke WCAG-criteria voor deze gebruikers een manuele beoordeling vereisen, en welke problemen vaak optreden en relevant zijn.} \hlred{In het oplossingsdomein wordt nagegaan hoe nauwkeurig de LLM-tool deze problemen opspoort in vergelijking met axe-core, en hoe bruikbaar de voorgestelde codeaanpassingen zijn. }
 
-Schrijf ook iets over de doelstelling. Wat zie je als het concrete eindresultaat van je onderzoek, naast de uitgeschreven scriptie? Is het een proof-of-concept, een rapport met aanbevelingen, \ldots Met welk eindresultaat kan je je bachelorproef als een succes beschouwen?
-
+De doelgroep bestaat uit de webontwikkelaars en technisch verantwoordelijken van On Wheels. Het beoogde eindresultaat is een proof-of-concept die problemen op de website opspoort en oplossingen voorstelt, samen met een rapport met aanbevelingen per criterium. Het onderzoek is geslaagd als het ontwikkelteam voor elk van de zes criteria weet of de controle aan AI kan worden overgelaten, enkel met menselijk nazicht, of volledig manueel moet blijven.
 %---------- Stand van zaken ---------------------------------------------------
 
 \section{Literatuurstudie}%
 \label{sec:literatuurstudie}
 
-Hier beschrijf je de \emph{state-of-the-art} rondom je gekozen onderzoeksdomein, d.w.z.\ een inleidende, doorlopende tekst over het onderzoeksdomein van je bachelorproef. Je steunt daarbij heel sterk op de professionele \emph{vakliteratuur}, en niet zozeer op populariserende teksten voor een breed publiek. Wat is de huidige stand van zaken in dit domein, en wat zijn nog eventuele open vragen (die misschien de aanleiding waren tot je onderzoeksvraag!)?
+\subsection{\hlblue{Probleemdomein}}
 
-Je mag de titel van deze sectie ook aanpassen (literatuurstudie, stand van zaken, enz.). Zijn er al gelijkaardige onderzoeken gevoerd? Wat concluderen ze? Wat is het verschil met jouw onderzoek?
+\subsubsection{De nood aan toegankelijkheid voor gebruikers met een visuele beperking}
 
-Verwijs bij elke introductie van een term of bewering over het domein naar de vakliteratuur, bijvoorbeeld~\autocite{Hykes2013}! Denk zeker goed na welke werken je refereert en waarom.
+Wereldwijd hebben minstens 2,2 miljard mensen een vorm van visuele beperking \autocite{WHO2026}. Wie blind of ernstig slechtziend is, gebruikt het web vaak met een screenreader, die de inhoud van een pagina voorleest op basis van de onderliggende code. Structuur is daarbij essentieel: in een bevraging van 1539 screenreadergebruikers gaf 71,6\% aan op een lange pagina eerst via de koppen te navigeren \autocite{WebAIM2024}. Ontbreekt die structuur in de code, dan valt voor hen de belangrijkste manier om informatie te vinden weg.
 
-Draag zorg voor correcte literatuurverwijzingen! Een bronvermelding hoort thuis \emph{binnen} de zin waar je je op die bron baseert, dus niet er buiten! Maak meteen een verwijzing als je gebruik maakt van een bron. Doe dit dus \emph{niet} aan het einde van een lange paragraaf. Baseer nooit teveel aansluitende tekst op eenzelfde bron.
+De internationale standaard voor toegankelijke websites is de Web Content Accessibility Guidelines (WCAG) 2.2, die bestaat uit toetsbare succescriteria op drie niveaus: A, AA en AAA \autocite{Campbell2024}. Voldoen aan de standaard garandeert echter geen bruikbare website. Zo stelden \textcite{Power2012} in een studie met 32 blinde gebruikers vast dat slechts 50,4\% van de ervaren problemen onder een succescriterium van de toenmalige versie WCAG 2.0 viel. De officiële evaluatiemethode WCAG-EM raadt daarom sterk aan om ook mensen met een beperking bij een evaluatie te betrekken \autocite{deVries2026}.
 
-Als je informatie over bronnen verzamelt in JabRef, zorg er dan voor dat alle nodige info aanwezig is om de bron terug te vinden (zoals uitvoerig besproken in de lessen Research Methods).
+\subsubsection{Veelvoorkomende problemen}
 
-% Voor literatuurverwijzingen zijn er twee belangrijke commando's:
-% \autocite{KEY} => (Auteur, jaartal) Gebruik dit als de naam van de auteur
-%   geen onderdeel is van de zin.
-% \textcite{KEY} => Auteur (jaartal)  Gebruik dit als de auteursnaam wel een
-%   functie heeft in de zin (bv. ``Uit onderzoek door Doll & Hill (1954) bleek
-%   ...'')
+Toegankelijkheidsproblemen zijn wijdverspreid. Een automatische analyse van één miljoen startpagina's vond op 95,9\% ervan fouten tegen WCAG, waaronder afbeeldingen zonder alternatieve tekst (53,1\% van de pagina's) en lege links (46,3\%) \autocite{WebAIM2026}. Gebruikers zelf ervaren andere problemen als het meest hinderlijk: na CAPTCHA's noemen ze vooral interactieve elementen die zich onverwacht gedragen en links of knoppen met een onduidelijke betekenis \autocite{WebAIM2024}. Niet alles wat gebruikers hindert, is dus zichtbaar in een automatische analyse.
 
-Je mag deze sectie nog verder onderverdelen in subsecties als dit de structuur van de tekst kan verduidelijken.
+Dat verschil is te verklaren door de werking van automatische tools. Die toetsen de code aan vooraf vastgelegde regels, waardoor ze maar een beperkt deel van de succescriteria dekken \autocite{Fischer2025}. \textcite{Vigo2013} waarschuwden al dat wie uitsluitend op zulke tools vertrouwt, veel problemen over het hoofd ziet. Een tool herkent bijvoorbeeld een ontbrekende alternatieve tekst, terwijl succescriterium 1.1.1 vereist dat die tekst hetzelfde doel vervult als de afbeelding \autocite{Campbell2024}.
+
+Dit onderzoek richt zich op zes criteria die een gelijkaardige beoordeling vragen, en deelt ze op in drie types:
+
+\begin{itemize}
+  \item \textbf{Betekenis:} is een alternatieve tekst (1.1.1) of het doel van een link (2.4.4) duidelijk?
+  \item \textbf{Beeld tegenover code:} komen de visuele structuur (1.3.1) en leesvolgorde (1.3.2) overeen met de code?
+  \item \textbf{Gedrag:} is de focusvolgorde logisch (2.4.3) en blijft het element met focus zichtbaar (2.4.11)?
+\end{itemize}
+
+\subsection{\hlred{ Oplossingsdomein}}
+
+\subsubsection{Toegankelijkheidsproblemen opsporen met LLM's}
+
+Large Language Models (LLM's) kunnen de inhoud en context van een pagina interpreteren, en worden daarom onderzocht als aanvulling op regelgebaseerde tools \autocite{Aljedaani2026}. Voor criteria rond betekenis zijn de resultaten veelbelovend. \textcite{López-Gil2025} lieten een LLM drie criteria beoordelen, waaronder 1.1.1 en 2.4.4, en behaalden een detectiegraad van 87,18\% op problemen die automatische tools grotendeels misten.
+
+Voor criteria rond gedrag volstaat het niet om een LLM enkel de code te geven. \textcite{Zhong2026} tonen aan dat bestaande LLM-tools veel fouten missen doordat ze de pagina niet bedienen. Hun systeem InterA11y geeft het model daarom hulpmiddelen om met de pagina te interageren, en vond zo 79,0\% van de problemen op 54 echte webpagina's, tegenover 44,4\% voor de beste bestaande LLM-tool. Een bredere dekking kan wel ten koste gaan van de precisie: de agents van \textcite{Mishra2026} vonden 86\% van de gerapporteerde problemen, maar slechts 56\% van hun meldingen was correct.
+
+In de praktijk vallen de resultaten soms tegen. \textcite{van_de_Hoef2026} bouwden een prototype dat op twee webpagina's van de Hogeschool Utrecht ongeveer 60\% van de foutieve codelocaties vond, maar die slechts in ongeveer 20\% van de gevallen aan het juiste criterium koppelde. Ze besluiten dat zo'n tool voorlopig vooral geschikt is als hulpmiddel voor menselijke auditors.
+
+\subsubsection{Toegankelijkheidsproblemen oplossen met LLM's}
+
+LLM's kunnen ook code aanpassen om problemen te herstellen. AccessGuru, dat een automatische tool met een LLM combineert, verlaagde de ernstscore van de overtredingen met gemiddeld tot 84\%, tegenover hoogstens 50\% voor eerdere methodes \autocite{fathallah2025accessguruleveragingllmsdetect}. \textcite{fernándeznavarro2026automatedllmbasedaccessibilityremediation} herstelden 80\% van de gedetecteerde problemen op publieke websites en 86\% in Angular-applicaties, al presteerde hun aanpak minder goed wanneer de oorspronkelijke code een zwakke semantische structuur had.
+
+Een verbetering is echter nog geen volledige oplossing. In de studie van \textcite{oyelayo2026llmbasedwebaccessibility} verbeterde 80,2\% van de bestanden, maar werd minder dan 26\% volledig foutloos. Bovendien wijzigde ongeveer 30\% van de aanpassingen de structuur van de pagina, en leverden extra verbeterrondes geen beter resultaat op. Ook het type probleem speelt een rol: bij het genereren van code gaan LLM's goed om met kleurcontrast en alternatieve teksten, maar hebben ze moeite met complexere zaken zoals ARIA-attributen \autocite{suh2025humanllmcomparativestudy}.
+
+\subsection{Open vragen en bijdrage van dit onderzoek}
+
+Uit de literatuur komen drie open vragen naar voren. Ten eerste gebruiken de besproken evaluaties vaak opgeslagen kopieën van pagina's \autocite{Mishra2026,Zhong2026}, waardoor onduidelijk blijft hoe de tools presteren op een live website. Ten tweede wordt het succes van codeaanpassingen vaak gemeten met een automatische tool zoals axe-core \autocite{fernándeznavarro2026automatedllmbasedaccessibilityremediation} \autocite{oyelayo2026llmbasedwebaccessibility}, terwijl net die tools geen uitsluitsel geven over criteria die een manuele beoordeling vereisen. Ten derde blijft het recente criterium 2.4.11 buiten beschouwing bij zowel InterA11y als het raamwerk van \textcite{Mishra2026}.
+
+Het onderzoek van \textcite{van_de_Hoef2026} sluit het nauwst aan bij deze bachelorproef, maar vergeleek de tool met audits die al eerder waren uitgevoerd. Zelf bevelen de auteurs gelijktijdige audits en een evaluatie per criterium aan. Deze bachelorproef volgt die aanbevelingen op de live website van On Wheels, en laat ook de voorgestelde codeaanpassingen manueel beoordelen.
 
 %---------- Methodologie ------------------------------------------------------
 \section{Methodologie}%
 \label{sec:methodologie}
 
-Hier beschrijf je hoe je van plan bent het onderzoek te voeren. Welke onderzoekstechniek ga je toepassen om elk van je onderzoeksvragen te beantwoorden? Gebruik je hiervoor literatuurstudie, interviews met belanghebbenden (bv.~voor requirements-analyse), experimenten, simulaties, vergelijkende studie, risico-analyse, PoC, \ldots?
+Dit onderzoek is een vergelijkende studie in zes fases, gespreid over twaalf weken. Een LLM-gebaseerde tool wordt vergeleken met axe-core, met een manuele expertaudit als referentie.
 
-Valt je onderwerp onder één van de typische soorten bachelorproeven die besproken zijn in de lessen Research Methods (bv.\ vergelijkende studie of risico-analyse)? Zorg er dan ook voor dat we duidelijk de verschillende stappen terug vinden die we verwachten in dit soort onderzoek!
+Als LLM-model wordt Gemini 3.7 Flash gebruikt, dat in een vergelijking van vier modellen de beste F1-score behaalde binnen InterA11y \autocite{Zhong2026}. Andere LLM's kunnen mogelijks in de toekomst met gelijke stappen getest worden.
+\subsection{Fase 1: Literatuur en casusverkenning (week 1--2)}
 
-Vermijd onderzoekstechnieken die geen objectieve, meetbare resultaten kunnen opleveren. Enquêtes, bijvoorbeeld, zijn voor een bachelorproef informatica meestal \textbf{niet geschikt}. De antwoorden zijn eerder meningen dan feiten en in de praktijk blijkt het ook bijzonder moeilijk om voldoende respondenten te vinden. Studenten die een enquête willen voeren, hebben meestal ook geen goede definitie van de populatie, waardoor ook niet kan aangetoond worden dat eventuele resultaten representatief zijn.
+In fase 1 wordt de literatuurstudie uitgediept rond de zes gekozen WCAG-criteria, de beperkingen van automatische tools en het gebruik van LLM's voor toegankelijkheid. Parallel wordt de casus in overleg met On Wheels verder afgebakend: welke onderdelen van de website worden onderzocht, welke technologie gebruiken ze en welke toegang tot de broncode is mogelijk? De deliverables zijn een uitgewerkt literatuuroverzicht en een casusomschrijving.
+Verder zullen er gesprekken en interviews met specialisten en patienten met visuele beperkingen afgelegd worden.
+Als deliverable wordt er een long list opgesteld met veel voorkomende problemen, aandachtspunten en mogelijke problemen op de website.
 
-Uit dit onderdeel moet duidelijk naar voor komen dat je bachelorproef ook technisch voldoen\-de diepgang zal bevatten. Het zou niet kloppen als een bachelorproef informatica ook door bv.\ een student marketing zou kunnen uitgevoerd worden.
+\subsection{Fase 2: Requirementsanalyse en experimenteel ontwerp (week 3--4)}
 
-Je beschrijft ook al welke tools (hardware, software, diensten, \ldots) je denkt hiervoor te gebruiken of te ontwikkelen.
+In fase 2 worden de requirements van de tool bepaald in gesprek met de copromotor en het ontwikkelteam van On Wheels. Daarna wordt volgens WCAG-EM \autocite{deVries2026} een representatieve steekproef van acht tot tien publieke pagina's samengesteld. Het experimentele ontwerp vergelijkt drie configuraties:
 
-Probeer ook een tijdschatting te maken. Hoe lang zal je met elke fase van je onderzoek bezig zijn en wat zijn de concrete \emph{deliverables} in elke fase?
+\begin{enumerate}
+  \item \textbf{axe-core}, als regelgebaseerde baseline;
+  \item \textbf{LLM met code}, dat enkel de HTML van de pagina krijgt;
+  \item \textbf{LLM met code, beeld en gedrag}, dat ook screenshots, de accessibility tree en opnames van toetsenbordnavigatie krijgt.
+\end{enumerate}
 
+Door beide LLM-configuraties te vergelijken, wordt duidelijk voor welke criteria de extra informatie een verschil maakt. Het gekozen model, de modelversie en de instellingen liggen vast voor het hele experiment. Ook worden vooraf drempelwaarden vastgelegd waarmee elk criterium later wordt ingedeeld. De deliverable is een experimenteel protocol.
+
+\subsection{Fase 3: Implementatie van de proof-of-concept (week 5--7)}
+
+In fase 3 wordt de proof-of-concept ontwikkeld. Een Playwright-script opent elke pagina, doorloopt ze met de Tab-toets en legt bij elke stap een screenshot en de accessibility tree vast. Het LLM beoordeelt deze gegevens met een aparte prompt per criterium en geeft voor elk probleem de locatie, het criterium, een motivering en een voorgestelde codeaanpassing terug.
+
+De prompts worden ontwikkeld op zelfgemaakte testpagina's met gekende fouten, en niet op de pagina's uit de steekproef. Zo wordt vermeden dat de tool vooraf op de casus is afgestemd. De deliverable is een werkende proof-of-concept met bijhorende testpagina's.
+
+\subsection{Fase 4: Expertaudit en dataverzameling (week 7--8)}
+
+In fase 4 voert een toegankelijkheidsexpert een manuele audit uit op de steekproef. De expert krijgt de resultaten van de tool niet te zien, zodat die het oordeel niet beïnvloeden. De drie configuraties worden in dezelfde week uitgevoerd, omdat de website intussen kan veranderen. Van elke pagina wordt ook een kopie met tijdstempel bewaard.
+
+Omdat een LLM niet altijd hetzelfde antwoord geeft, worden beide LLM-configuraties drie keer uitgevoerd. Per uitvoering worden de gevonden problemen, de verwerkingstijd en de kosten gelogd. De deliverables zijn het auditrapport en een gestructureerde dataset met alle resultaten.
+
+\subsection{Fase 5: Beoordeling van de codeaanpassingen (week 8--10)}
+
+In fase 5 worden de voorgestelde aanpassingen toegepast op een testversie van de website, nooit op de live website zelf. Elke aanpassing wordt op drie manieren gecontroleerd:
+
+\begin{itemize}
+  \item de expert beoordeelt of het probleem volledig, gedeeltelijk of niet is opgelost;
+  \item een test met de screenreader NVDA en het toetsenbord gaat na of de pagina bruikbaar blijft;
+  \item een nieuwe scan met axe-core spoort nieuwe fouten op.
+\end{itemize}
+
+De deliverable is een overzicht van de kwaliteit van de aanpassingen per criterium.
+
+\subsection{Fase 6: Analyse en rapportering (week 11--12)}
+
+In de laatste fase worden de resultaten geanalyseerd. Een melding telt als correct wanneer zowel de locatie als het criterium overeenkomt met de expertaudit. Omdat een tool een fout wel kan vinden maar aan het verkeerde criterium kan koppelen \autocite{van_de_Hoef2026}, wordt de locatie ook apart gerapporteerd. Per criterium en configuratie worden berekend:
+
+\begin{itemize}
+  \item \textbf{precision:} welk deel van de meldingen is correct?
+  \item \textbf{recall:} welk deel van de problemen uit de audit is gevonden?
+  \item \textbf{F1-score:} het harmonisch gemiddelde van beide;
+  \item \textbf{consistentie:} hoe sterk verschillen de drie uitvoeringen?
+\end{itemize}
+
+Bevat de website voor een criterium te weinig fouten, dan worden de resultaten op de testpagina's apart vermeld en wordt de conclusie voorzichtig geformuleerd. Op basis van de drempelwaarden uit fase 2 krijgt elk criterium een aanbeveling: de controle kan aan AI worden overgelaten, enkel met menselijk nazicht, of blijft volledig manueel. De deliverables zijn het rapport met aanbevelingen voor On Wheels en de afgewerkte bachelorproef.
 %---------- Verwachte resultaten ----------------------------------------------
 \section{Verwacht resultaat, conclusie}%
 \label{sec:verwachte_resultaten}
 
-Hier beschrijf je welke resultaten je verwacht. Als je metingen en simulaties uitvoert, kan je hier al mock-ups maken van de grafieken samen met de verwachte conclusies. Benoem zeker al je assen en de onderdelen van de grafiek die je gaat gebruiken. Dit zorgt ervoor dat je concreet weet welk soort data je moet verzamelen en hoe je die moet meten.
+Ik verwacht dat de LLM in staat is om het grootste deel (80-90\%) van de problemen op te sporen mits behulp van de screenshots en DOM. Ik vrees echter dat een percentage (10\%) hiervan verkeerd zal aangeduid zijn,
+en dat slechts de helft van de gegenereerde code bruikbaar zal zijn.
 
-Wat heeft de doelgroep van je onderzoek aan het resultaat? Op welke manier zorgt jouw bachelorproef voor een meerwaarde?
+De bachelorproef zal het ontwikkelingsteam van OnWheels helpen duidelijk te maken waarvoor ze LLM kunnen inzetten en wat nog best handmatig getest wordt.
+Zo moeten ze niet alles door een expert laten controleren, wat tijd en geld zal besparen.
 
-Hier beschrijf je wat je verwacht uit je onderzoek, met de motivatie waarom. Het is \textbf{niet} erg indien uit je onderzoek andere resultaten en conclusies vloeien dan dat je hier beschrijft: het is dan juist interessant om te onderzoeken waarom jouw hypothesen niet overeenkomen met de resultaten.
 
